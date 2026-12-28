@@ -150,7 +150,7 @@ async function run() {
   console.log('=== FLOWNERGY CMS Migration Started ===');
 
   // 1. Site Settings
-  await supabase.from('site_settings').upsert({
+  const { error: settingsErr } = await supabase.from('site_settings').upsert({
     key: 'main',
     company_name: COMPANY_INFO.name,
     short_name: COMPANY_INFO.shortName,
@@ -169,6 +169,7 @@ async function run() {
     sectors: SECTORS,
     work_process: WORK_PROCESS,
   }, { onConflict: 'key' });
+  if (settingsErr) throw new Error(`Site settings upsert failed: ${settingsErr.message}`);
   console.log('✓ Site settings migrated.');
 
   // 2. Services
