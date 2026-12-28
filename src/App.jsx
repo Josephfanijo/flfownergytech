@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
 // Layout Components
@@ -15,6 +15,8 @@ import CctvSecurity from './pages/CctvSecurity';
 import PropertyManagement from './pages/PropertyManagement';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+
+const AdminRouter = lazy(() => import('./admin/AdminRouter'));
 
 // Scroll to top helper on route change (unless hash link is present)
 function ScrollToTop() {
@@ -49,28 +51,47 @@ function NotFound() {
   );
 }
 
+function AppShell() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  if (isAdminRoute) {
+    return (
+      <Suspense fallback={<div style={{ padding: '3rem', textAlign: 'center', color: '#324763' }}>Loading Admin CMS...</div>}>
+        <Routes>
+          <Route path="/admin/*" element={<AdminRouter />} />
+        </Routes>
+      </Suspense>
+    );
+  }
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <Header />
+      <main style={{ flexGrow: 1 }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<ServicesOverview />} />
+          <Route path="/services/electrical-installation" element={<ElectricalInstallation />} />
+          <Route path="/services/solar-energy" element={<SolarEnergy />} />
+          <Route path="/services/cctv-security" element={<CctvSecurity />} />
+          <Route path="/services/property-management" element={<PropertyManagement />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-        <Header />
-        <main style={{ flexGrow: 1 }}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/services" element={<ServicesOverview />} />
-            <Route path="/services/electrical-installation" element={<ElectricalInstallation />} />
-            <Route path="/services/solar-energy" element={<SolarEnergy />} />
-            <Route path="/services/cctv-security" element={<CctvSecurity />} />
-            <Route path="/services/property-management" element={<PropertyManagement />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <AppShell />
     </BrowserRouter>
   );
 }

@@ -13,12 +13,18 @@ import {
   Clock, 
   PhoneCall 
 } from 'lucide-react';
-import { SERVICES, PROJECTS_DATA, SECTORS, WORK_PROCESS } from '../data/companyData';
+import { useServices, useFeaturedProjects, useSiteSettings } from '../hooks/useCmsData';
 import { getServiceIcon, getSectorIcon } from '../utils/icons';
 import QuotationForm from '../components/QuotationForm';
 import HeroSlideshow from '../components/HeroSlideshow';
 
 export default function Home() {
+  const SERVICES = useServices();
+  const featuredProjects = useFeaturedProjects();
+  const siteSettings = useSiteSettings();
+  const SECTORS = siteSettings.sectors;
+  const WORK_PROCESS = siteSettings.workProcess;
+  const phone = siteSettings.businessPhone || '08164223272';
   return (
     <div>
       {/* =========================================================================
@@ -304,7 +310,7 @@ export default function Home() {
           </div>
 
           <div className="projects-grid">
-            {PROJECTS_DATA.slice(0, 3).map((project) => (
+            {featuredProjects.slice(0, 3).map((project) => (
               <article key={project.id} className="project-card">
                 <div className="project-media">
                   <img src={project.image} alt={project.title} loading="lazy" />
@@ -419,9 +425,9 @@ export default function Home() {
 
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                 <a 
-                  href="tel:08164223272"
+                  href={`tel:${phone}`}
                   className="btn btn-primary"
-                  aria-label="Call Flownergy on 08164223272"
+                  aria-label={`Call Flownergy on ${phone}`}
                 >
                   <PhoneCall size={16} />
                   Call Us

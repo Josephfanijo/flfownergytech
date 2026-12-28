@@ -14,15 +14,18 @@ import {
   Camera,
   Building
 } from 'lucide-react';
-import { PROJECTS_DATA } from '../data/companyData';
-import { SOLAR_GALLERY_IMAGES } from '../data/solarGalleryData';
-import { ELECTRICAL_GALLERY_MEDIA } from '../data/electricalGalleryData';
-import { CCTV_GALLERY_MEDIA } from '../data/cctvGalleryData';
-import { PROPERTY_GALLERY_IMAGES } from '../data/propertyGalleryData';
+import { useProjects, useGalleries } from '../hooks/useCmsData';
+import { DEFAULT_CCTV_VIDEO_PROJECT } from '../services/cmsData';
 import BreadcrumbBanner from '../components/BreadcrumbBanner';
 
 export default function Projects() {
   const location = useLocation();
+  const PROJECTS_DATA = useProjects();
+  const galleries = useGalleries();
+  const ELECTRICAL_GALLERY_MEDIA = galleries['electrical-installation'];
+  const SOLAR_GALLERY_IMAGES = galleries['solar-energy'];
+  const CCTV_GALLERY_MEDIA = galleries['cctv-security'];
+  const PROPERTY_GALLERY_IMAGES = galleries['property-management'];
 
   // Helper to determine initial filter from URL search param or hash
   const getInitialFilter = () => {
@@ -82,33 +85,17 @@ export default function Projects() {
     { id: "property-management", label: "Property Management" }
   ];
 
-  const cctvVideoProject = {
-    id: "proj-cctv-4cam",
-    title: "Four-Camera HD IP CCTV Surveillance Deployment",
-    service: "CCTV & Security Systems",
-    category: "cctv-security",
-    location: "Residential Estate, Nigeria",
-    description: "Live on-site engineering footage of FLOWNERGY technical personnel carrying out a 4-camera IP surveillance deployment, including conduit piping, tamper-resistant mounting, precision alignment, and mobile live-view setup.",
-    image: "/images/projects/cctv-security/cctv-video-thumbnail.jpg",
-    video: "/images/projects/cctv-security/cctv-field-installation-video.mp4",
-    duration: "01:23",
-    specs: [
-      "4x High-Definition IP Cameras",
-      "Conduit Piping & Weatherproof Enclosures",
-      "Multi-Channel NVR Storage",
-      "Mobile Smartphone Live View"
-    ]
-  };
+  const cctvVideoProject = PROJECTS_DATA.find(p => p.id === 'proj-cctv-4cam') || DEFAULT_CCTV_VIDEO_PROJECT;
 
   // Remove only the second project card currently displayed in CCTV (index 1)
   const _cctvProjectsList = [
     cctvVideoProject,
-    ...PROJECTS_DATA.filter(p => p.category === 'cctv-security')
+    ...PROJECTS_DATA.filter(p => p.category === 'cctv-security' && p.id !== 'proj-cctv-4cam')
   ].filter((_, idx) => idx !== 1);
 
   const allProjectsList = [
     cctvVideoProject,
-    ...PROJECTS_DATA.filter(p => p.category !== "solar-energy" && p.id !== "proj-3")
+    ...PROJECTS_DATA.filter(p => p.category !== "solar-energy" && p.id !== "proj-3" && p.id !== "proj-cctv-4cam")
   ];
 
   const filteredProjects = activeFilter === "all" 

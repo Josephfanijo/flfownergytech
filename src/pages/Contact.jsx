@@ -7,12 +7,15 @@ import {
   CheckCircle2, 
   Globe
 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/companyData';
+import { useSiteSettings } from '../hooks/useCmsData';
 import { scrollToElement } from '../utils/helpers';
 import BreadcrumbBanner from '../components/BreadcrumbBanner';
 import QuotationForm from '../components/QuotationForm';
 
 export default function Contact() {
+  const COMPANY_INFO = useSiteSettings();
+  const phone = COMPANY_INFO.businessPhone || '08164223272';
+  const contactHours = COMPANY_INFO.contactHours || 'Monday – Friday: 9:00 AM – 4:00 PM';
   const [searchParams] = useSearchParams();
   const preselectedService = searchParams.get('service') || "";
   const location = useLocation();
@@ -71,11 +74,11 @@ export default function Contact() {
                     <h4 style={{ color: '#324763', marginBottom: '0.2rem', fontSize: '1.05rem' }}>Phone Enquiries</h4>
                     <p style={{ margin: 0, fontSize: '0.94rem' }}>
                       <a 
-                        href="tel:08164223272" 
+                        href={`tel:${phone}`} 
                         style={{ color: '#E87A00', fontWeight: 600 }}
-                        aria-label="Call Flownergy on 08164223272"
+                        aria-label={`Call Flownergy on ${phone}`}
                       >
-                        08164223272
+                        {phone}
                       </a>
                     </p>
                     <span style={{ fontSize: '0.82rem', color: '#718296' }}>Direct phone consultation with our engineering desk</span>
@@ -88,7 +91,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 style={{ color: '#324763', marginBottom: '0.2rem', fontSize: '1.05rem' }}>Working Hours</h4>
-                    <p style={{ margin: 0, fontSize: '0.94rem', color: '#324763', fontWeight: 600 }}>Monday – Friday: 9:00 AM – 4:00 PM</p>
+                    <p style={{ margin: 0, fontSize: '0.94rem', color: '#324763', fontWeight: 600 }}>{contactHours}</p>
                     <span style={{ fontSize: '0.82rem', color: '#718296' }}>Emergency maintenance support available for managed facilities</span>
                   </div>
                 </div>

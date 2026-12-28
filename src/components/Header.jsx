@@ -9,10 +9,11 @@ import {
   ArrowRight, 
   ShieldCheck 
 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/companyData';
+import { useSiteSettings } from '../hooks/useCmsData';
 import { scrollToElement } from '../utils/helpers';
 
 export default function Header() {
+  const COMPANY_INFO = useSiteSettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);

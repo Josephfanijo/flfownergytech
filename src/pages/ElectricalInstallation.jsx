@@ -8,12 +8,13 @@ import {
   Home as HomeIcon, 
   Factory 
 } from 'lucide-react';
-import { SERVICES } from '../data/companyData';
+import { useServices } from '../hooks/useCmsData';
 import BreadcrumbBanner from '../components/BreadcrumbBanner';
 import FAQAccordion from '../components/FAQAccordion';
 import QuotationForm from '../components/QuotationForm';
 
 export default function ElectricalInstallation() {
+  const SERVICES = useServices();
   const service = SERVICES.find(s => s.id === 'electrical-installation');
 
   return (

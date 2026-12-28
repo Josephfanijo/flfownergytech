@@ -4,12 +4,13 @@ import {
   ArrowRight, 
   CheckCircle2 
 } from 'lucide-react';
-import { SERVICES } from '../data/companyData';
+import { useServices } from '../hooks/useCmsData';
 import { getServiceIcon } from '../utils/icons';
 import BreadcrumbBanner from '../components/BreadcrumbBanner';
 
 export default function ServicesOverview() {
   const navigate = useNavigate();
+  const SERVICES = useServices();
 
   return (
     <div>

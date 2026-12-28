@@ -1,8 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { ELECTRICAL_GALLERY_MEDIA } from '../data/electricalGalleryData';
-import { SOLAR_GALLERY_IMAGES } from '../data/solarGalleryData';
-import { CCTV_GALLERY_MEDIA } from '../data/cctvGalleryData';
-import { PROPERTY_GALLERY_IMAGES } from '../data/propertyGalleryData';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useHomepageSlides } from '../hooks/useCmsData';
 
 const INTERVAL_MS = 15000; // 15 seconds per slide
 const FADE_DURATION_MS = 1000; // 1.0s smooth cross-fade
@@ -13,77 +10,12 @@ const FALLBACK_SLIDE = {
   category: 'Team'
 };
 
-/**
- * Compiles and deduplicates all project photographs from the four core service galleries.
- * Interleaves categories so all services are represented in the opening rotation.
- */
-function buildProjectSlides() {
-  const electrical = ELECTRICAL_GALLERY_MEDIA
-    .filter(m => m.type === 'image' || (!m.type && typeof m.src === 'string' && !m.src.endsWith('.mp4')))
-    .map(m => ({
-      src: m.src,
-      alt: m.alt || 'FLOWNERGY Electrical Installation Project',
-      category: 'Electrical Installation'
-    }));
-
-  const solar = SOLAR_GALLERY_IMAGES.map(m => ({
-    src: m.src,
-    alt: m.alt || 'FLOWNERGY Solar Energy Project',
-    category: 'Solar Energy'
-  }));
-
-  const cctv = CCTV_GALLERY_MEDIA
-    .filter(m => m.poster || (m.type === 'image' && m.src))
-    .map(m => ({
-      src: m.poster || m.src,
-      alt: m.alt || 'FLOWNERGY CCTV & Security Systems Project',
-      category: 'CCTV & Security Systems'
-    }));
-
-  const property = PROPERTY_GALLERY_IMAGES.map(m => ({
-    src: m.src,
-    alt: m.alt || 'FLOWNERGY Property Management Project',
-    category: 'Property Management'
-  }));
-
-  // Interleave the four categories: Electrical, Solar, CCTV, Property
-  const queues = [
-    [...electrical],
-    [...solar],
-    [...cctv],
-    [...property]
-  ];
-
-  const interleaved = [];
-  let hasMore = true;
-  while (hasMore) {
-    hasMore = false;
-    for (const q of queues) {
-      if (q.length > 0) {
-        interleaved.push(q.shift());
-        hasMore = true;
-      }
-    }
-  }
-
-  // Deduplicate by image URL path
-  const seen = new Set();
-  const unique = [];
-  for (const item of interleaved) {
-    if (!seen.has(item.src)) {
-      seen.add(item.src);
-      unique.push(item);
-    }
-  }
-
-  return unique.length > 0 ? unique : [FALLBACK_SLIDE];
-}
-
-// Build once at module load to avoid re-calculating across renders
-const PROJECT_SLIDES = buildProjectSlides();
-
 export default function HeroSlideshow() {
-  const slides = PROJECT_SLIDES;
+  const rawSlides = useHomepageSlides();
+  const slides = useMemo(
+    () => (rawSlides.length > 0 ? rawSlides : [FALLBACK_SLIDE]),
+    [rawSlides]
+  );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);

@@ -9,13 +9,14 @@ import {
   MessageSquare,
   Copy
 } from 'lucide-react';
-import { SERVICES } from '../data/companyData';
+import { useServices } from '../hooks/useCmsData';
 import { generateTicket, saveEnquiry, copyToClipboard } from '../utils/helpers';
 import { submitToWeb3Forms, isValidEmail, getFormattedSubmissionTime } from '../services/web3forms';
 import BreadcrumbBanner from '../components/BreadcrumbBanner';
 import FAQAccordion from '../components/FAQAccordion';
 
 export default function SolarEnergy() {
+  const SERVICES = useServices();
   const service = SERVICES.find(s => s.id === 'solar-energy');
 
   // Dedicated Solar Enquiry Form State

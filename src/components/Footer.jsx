@@ -1,12 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, ShieldCheck, MessageSquare } from 'lucide-react';
-import { COMPANY_INFO, SERVICES } from '../data/companyData';
+import { useSiteSettings, useServices } from '../hooks/useCmsData';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
+  const COMPANY_INFO = useSiteSettings();
+  const SERVICES = useServices();
   const currentYear = CURRENT_YEAR;
+  const phone = COMPANY_INFO.businessPhone || '08164223272';
 
   return (
     <footer className="footer" role="contentinfo">
@@ -24,10 +27,10 @@ export default function Footer() {
             </p>
             <div style={{ marginTop: '1.5rem', display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <a 
-                href="tel:08164223272" 
+                href={`tel:${phone}`} 
                 className="btn btn-sm btn-primary"
                 id="footer-call-btn"
-                aria-label="Call Flownergy on 08164223272"
+                aria-label={`Call Flownergy on ${phone}`}
               >
                 <MessageSquare size={15} />
                 Call Us
@@ -87,7 +90,7 @@ export default function Footer() {
               <Phone size={18} className="footer-contact-icon" />
               <div>
                 <span style={{ display: 'block', fontSize: '0.8rem', color: 'rgba(255, 255, 255, 0.5)' }}>Phone Number</span>
-                <a href="tel:08164223272" style={{ color: '#FFFFFF' }}>08164223272</a>
+                <a href={`tel:${phone}`} style={{ color: '#FFFFFF' }}>{phone}</a>
               </div>
             </div>
 

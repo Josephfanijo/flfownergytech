@@ -10,12 +10,14 @@ import {
   ArrowRight,
   CheckCircle2
 } from 'lucide-react';
-import { COMPANY_INFO, SECTORS } from '../data/companyData';
+import { useSiteSettings } from '../hooks/useCmsData';
 import { scrollToElement } from '../utils/helpers';
 import BreadcrumbBanner from '../components/BreadcrumbBanner';
 
 export default function About() {
   const location = useLocation();
+  const COMPANY_INFO = useSiteSettings();
+  const SECTORS = COMPANY_INFO.sectors;
 
   useEffect(() => {
     if (location.hash) {

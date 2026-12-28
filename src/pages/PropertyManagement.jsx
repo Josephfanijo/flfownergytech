@@ -11,13 +11,14 @@ import {
   Check,
   MessageSquare
 } from 'lucide-react';
-import { SERVICES } from '../data/companyData';
+import { useServices } from '../hooks/useCmsData';
 import { generateTicket, saveEnquiry, copyToClipboard } from '../utils/helpers';
 import { submitToWeb3Forms, isValidEmail, getFormattedSubmissionTime } from '../services/web3forms';
 import BreadcrumbBanner from '../components/BreadcrumbBanner';
 import FAQAccordion from '../components/FAQAccordion';
 
 export default function PropertyManagement() {
+  const SERVICES = useServices();
   const service = SERVICES.find(s => s.id === 'property-management');
 
   // Dedicated Property Management Form State
