@@ -117,7 +117,7 @@ export default function Home() {
           ========================================================================= */}
       <section className="section section-light" id="company-intro">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'clamp(2rem, 4vw, 3.5rem)', alignItems: 'center' }}>
             <div>
               <span className="badge-tag">Company Profile</span>
               <h2 style={{ marginBottom: '1.25rem' }}>Integrated Solutions. Dependable Service.</h2>
@@ -144,7 +144,7 @@ export default function Home() {
             </div>
 
             {/* Visual Highlights Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1.25rem' }}>
               <div style={{ backgroundColor: '#FFFFFF', padding: '1.75rem', borderRadius: '12px', border: '1px solid #E2E8F0', boxShadow: '0 4px 12px rgba(50,71,99,0.06)' }}>
                 <div style={{ color: '#E87A00', marginBottom: '0.75rem' }}><Zap size={28} /></div>
                 <h4 style={{ color: '#324763', marginBottom: '0.4rem', fontSize: '1.05rem' }}>Quality Workmanship</h4>
@@ -397,7 +397,7 @@ export default function Home() {
           ========================================================================= */}
       <section className="section section-navy" id="quote">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'clamp(2rem, 4vw, 3.5rem)', alignItems: 'center' }}>
             <div>
               <span className="badge-tag badge-tag-white">Direct Engagement</span>
               <h2 style={{ color: '#FFFFFF', marginBottom: '1.25rem', fontSize: '2.4rem' }}>
