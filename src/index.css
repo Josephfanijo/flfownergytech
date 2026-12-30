@@ -660,6 +660,30 @@ button:focus-visible {
     margin-top: 2.25rem;
     padding-top: 1.75rem;
   }
+
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .filter-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.4rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .load-more-btn {
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 .hero-badge {
@@ -787,7 +811,8 @@ button:focus-visible {
 
 .service-card-media {
   position: relative;
-  height: 220px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background-color: var(--color-primary);
 }
@@ -1019,11 +1044,12 @@ button:focus-visible {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
 }
 
 .filter-btn {
-  padding: 0.6rem 1.4rem;
+  min-height: var(--tap-min);
+  padding: 0.6rem 1.25rem;
   border-radius: var(--radius-full);
   font-size: 0.92rem;
   font-weight: 600;
@@ -1031,6 +1057,8 @@ button:focus-visible {
   background-color: var(--color-white);
   border: 1px solid var(--border-subtle);
   transition: all var(--transition-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .filter-btn:hover {
@@ -1068,7 +1096,9 @@ button:focus-visible {
 
 .project-media {
   position: relative;
-  height: 240px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   background-color: var(--color-primary);
 }
 

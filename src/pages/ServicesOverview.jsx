@@ -66,7 +66,7 @@ export default function ServicesOverview() {
                   }}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
                     gap: '3.5rem',
                     alignItems: 'center',
                     padding: '2.5rem',

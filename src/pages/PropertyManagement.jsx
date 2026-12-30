@@ -131,7 +131,7 @@ export default function PropertyManagement() {
       {/* Hero Section */}
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '3.5rem', alignItems: 'center' }}>
             <div>
               <span className="badge-tag">Facility Stewardship</span>
               <h2 style={{ fontSize: '2.4rem', marginBottom: '1.25rem' }}>{service.heroHeadline}</h2>

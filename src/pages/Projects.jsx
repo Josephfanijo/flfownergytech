@@ -744,7 +744,7 @@ export default function Projects() {
                       <button
                         type="button"
                         onClick={() => setLightboxIndex(0)}
-                        className="btn btn-outline"
+                        className="btn btn-outline load-more-btn"
                         style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.65rem 1.4rem' }}
                       >
                         <Maximize2 size={16} color="#324763" />
@@ -897,7 +897,7 @@ export default function Projects() {
                     <button
                       type="button"
                       onClick={handleLoadMore}
-                      className="btn btn-outline"
+                      className="btn btn-outline load-more-btn"
                       style={{
                         borderColor: '#324763',
                         color: '#324763',

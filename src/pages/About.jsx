@@ -40,7 +40,7 @@ export default function About() {
           ========================================================================= */}
       <section className="section" id="overview">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '3.5rem', alignItems: 'center' }}>
             <div>
               <span className="badge-tag">Company Overview</span>
               <h2>Integrated Engineering & Property Solutions</h2>
@@ -114,7 +114,7 @@ export default function About() {
             <p>Guided by practical purpose, continuous engineering refinement, and client trust.</p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2.5rem' }}>
             {/* Mission Statement */}
             <div style={{ backgroundColor: '#FFFFFF', padding: '3rem', borderRadius: '16px', border: '1px solid #E2E8F0', boxShadow: '0 8px 24px rgba(50,71,99,0.06)', position: 'relative' }}>
               <div style={{ display: 'inline-flex', padding: '0.85rem', backgroundColor: '#fff4e8', borderRadius: '12px', color: '#E87A00', marginBottom: '1.5rem' }}>
@@ -178,7 +178,7 @@ export default function About() {
           ========================================================================= */}
       <section className="section section-light" id="our-approach">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '3.5rem', alignItems: 'center' }}>
             <div>
               <span className="badge-tag">Service Methodology</span>
               <h2>Our Structured Approach</h2>

@@ -31,7 +31,7 @@ export default function ElectricalInstallation() {
       {/* Hero Content Section */}
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '3.5rem', alignItems: 'center' }}>
             <div>
               <span className="badge-tag">Power & Infrastructure</span>
               <h2 style={{ fontSize: '2.4rem', marginBottom: '1.25rem' }}>{service.heroHeadline}</h2>
@@ -122,7 +122,7 @@ export default function ElectricalInstallation() {
       {/* Safety & Technical Standards Focus */}
       <section className="section section-light">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '3.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '3.5rem', alignItems: 'center' }}>
             <div>
               <span className="badge-tag">Safety First</span>
               <h2>Uncompromising Electrical Safety Standards</h2>
