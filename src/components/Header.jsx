@@ -5,6 +5,7 @@ import {
   Menu, 
   X, 
   Mail, 
+  Phone,
   Clock, 
   ArrowRight, 
   ShieldCheck 
@@ -24,6 +25,9 @@ export default function Header() {
   const navigate = useNavigate();
   const aboutRef = useRef(null);
   const servicesRef = useRef(null);
+  const drawerRef = useRef(null);
+  const toggleBtnRef = useRef(null);
+  const phone = COMPANY_INFO.businessPhone || '08164223272';
 
   // Close mobile drawer and dropdowns on route change
   const [prevLocationKey, setPrevLocationKey] = useState(location.key);
@@ -47,6 +51,49 @@ export default function Header() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Mobile drawer: body scroll lock, Escape key, and focus trap
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const drawerEl = drawerRef.current;
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusTimer = setTimeout(() => {
+      const firstFocusable = drawerEl?.querySelector(focusableSelector);
+      firstFocusable?.focus();
+    }, 50);
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        toggleBtnRef.current?.focus();
+        return;
+      }
+      if (e.key === 'Tab' && drawerEl) {
+        const focusables = Array.from(drawerEl.querySelectorAll(focusableSelector));
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      clearTimeout(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const handleSectionNavigate = (hash) => {
     setMobileMenuOpen(false);
@@ -295,16 +342,21 @@ export default function Header() {
 
           {/* Prominent Request a Quote CTA Button & Mobile Toggle */}
           <div className="header-actions">
-            <Link to="/contact#quote" className="btn btn-primary" id="header-quote-cta">
+            <Link to="/contact#quote" className="btn btn-primary header-desktop-cta" id="header-quote-cta">
               Request a Quote
               <ArrowRight size={16} />
             </Link>
 
+            <Link to="/contact#quote" className="btn btn-primary btn-sm header-mobile-enquire" id="header-mobile-enquire">
+              Enquire
+            </Link>
+
             <button 
+              ref={toggleBtnRef}
               type="button" 
               className="mobile-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Navigation Menu"
+              aria-label={mobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
@@ -322,53 +374,64 @@ export default function Header() {
         />
       )}
 
-      <aside className={`mobile-nav-drawer ${mobileMenuOpen ? 'is-open' : ''}`} aria-label="Mobile Navigation">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', paddingBottom: '1rem', borderBottom: '1px solid #E2E8F0' }}>
-          <img src="/images/logo.png" alt="FLOWNERGY Logo" width="56" height="56" />
+      <aside
+        ref={drawerRef}
+        className={`mobile-nav-drawer ${mobileMenuOpen ? 'is-open' : ''}`}
+        aria-label="Mobile Navigation"
+        aria-hidden={!mobileMenuOpen}
+      >
+        <div className="mobile-drawer-header">
+          <Link to="/" onClick={() => setMobileMenuOpen(false)} aria-label="FLOWNERGY TECH Home">
+            <img src="/images/logo.png" alt="FLOWNERGY Logo" width="48" height="48" />
+          </Link>
           <button 
             type="button" 
-            onClick={() => setMobileMenuOpen(false)}
+            className="mobile-drawer-close"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              toggleBtnRef.current?.focus();
+            }}
             aria-label="Close menu"
-            style={{ padding: '0.4rem', color: '#324763' }}
           >
             <X size={24} />
           </button>
         </div>
 
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+        <nav className="mobile-drawer-nav">
           {/* 1. Home */}
           <NavLink 
             to="/" 
             end 
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}
             onClick={() => setMobileMenuOpen(false)}
-            style={{ padding: '0.85rem 0.5rem', fontSize: '1.05rem' }}
           >
             Home
           </NavLink>
 
           {/* 2. About Us with Accordion */}
-          <div>
-            <div 
-              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', padding: '0.85rem 0.5rem' }}
+          <div className="mobile-drawer-group">
+            <button
+              type="button"
+              className="mobile-drawer-accordion"
+              aria-expanded={mobileAboutExpanded}
               onClick={() => setMobileAboutExpanded(!mobileAboutExpanded)}
             >
-              <span style={{ fontWeight: 600, color: '#324763', fontSize: '1.05rem' }}>About Us</span>
+              <span>About Us</span>
               <ChevronDown size={18} style={{ transform: mobileAboutExpanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
-            </div>
+            </button>
 
             {mobileAboutExpanded && (
-              <div style={{ paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #E87A00', marginLeft: '0.5rem', marginVertical: '0.5rem' }}>
-                <Link to="/about" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.5rem 0', color: '#4A5B70', fontSize: '0.95rem' }}>
+              <div className="mobile-drawer-submenu">
+                <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="mobile-drawer-sublink">
                   About Us Main
                 </Link>
-                <button type="button" onClick={() => handleSectionNavigate('overview')} style={{ textAlign: 'left', padding: '0.5rem 0', color: '#4A5B70', fontSize: '0.95rem' }}>
+                <button type="button" onClick={() => handleSectionNavigate('overview')} className="mobile-drawer-sublink">
                   Company Overview
                 </button>
-                <button type="button" onClick={() => handleSectionNavigate('mission-vision')} style={{ textAlign: 'left', padding: '0.5rem 0', color: '#4A5B70', fontSize: '0.95rem' }}>
+                <button type="button" onClick={() => handleSectionNavigate('mission-vision')} className="mobile-drawer-sublink">
                   Mission & Vision
                 </button>
-                <button type="button" onClick={() => handleSectionNavigate('values')} style={{ textAlign: 'left', padding: '0.5rem 0', color: '#4A5B70', fontSize: '0.95rem' }}>
+                <button type="button" onClick={() => handleSectionNavigate('values')} className="mobile-drawer-sublink">
                   Our Values
                 </button>
               </div>
@@ -376,30 +439,32 @@ export default function Header() {
           </div>
 
           {/* 3. Services with Accordion */}
-          <div>
-            <div 
-              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', padding: '0.85rem 0.5rem' }}
+          <div className="mobile-drawer-group">
+            <button
+              type="button"
+              className="mobile-drawer-accordion"
+              aria-expanded={mobileServicesExpanded}
               onClick={() => setMobileServicesExpanded(!mobileServicesExpanded)}
             >
-              <span style={{ fontWeight: 600, color: '#324763', fontSize: '1.05rem' }}>Services</span>
+              <span>Services</span>
               <ChevronDown size={18} style={{ transform: mobileServicesExpanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
-            </div>
+            </button>
 
             {mobileServicesExpanded && (
-              <div style={{ paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #E87A00', marginLeft: '0.5rem', marginVertical: '0.5rem' }}>
-                <NavLink to="/services" end onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.5rem 0', color: '#E87A00', fontWeight: 'bold', fontSize: '0.95rem' }}>
+              <div className="mobile-drawer-submenu">
+                <NavLink to="/services" end onClick={() => setMobileMenuOpen(false)} className="mobile-drawer-sublink mobile-drawer-sublink-accent">
                   All Services Overview
                 </NavLink>
-                <NavLink to="/services/electrical-installation" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.5rem 0', color: '#4A5B70', fontSize: '0.95rem' }}>
+                <NavLink to="/services/electrical-installation" onClick={() => setMobileMenuOpen(false)} className="mobile-drawer-sublink">
                   Electrical Installation
                 </NavLink>
-                <NavLink to="/services/solar-energy" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.5rem 0', color: '#4A5B70', fontSize: '0.95rem' }}>
+                <NavLink to="/services/solar-energy" onClick={() => setMobileMenuOpen(false)} className="mobile-drawer-sublink">
                   Solar Energy
                 </NavLink>
-                <NavLink to="/services/cctv-security" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.5rem 0', color: '#4A5B70', fontSize: '0.95rem' }}>
+                <NavLink to="/services/cctv-security" onClick={() => setMobileMenuOpen(false)} className="mobile-drawer-sublink">
                   CCTV & Security Systems
                 </NavLink>
-                <NavLink to="/services/property-management" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.5rem 0', color: '#4A5B70', fontSize: '0.95rem' }}>
+                <NavLink to="/services/property-management" onClick={() => setMobileMenuOpen(false)} className="mobile-drawer-sublink">
                   Property Management
                 </NavLink>
               </div>
@@ -409,9 +474,8 @@ export default function Header() {
           {/* 4. Projects */}
           <NavLink 
             to="/projects" 
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}
             onClick={() => setMobileMenuOpen(false)}
-            style={{ padding: '0.85rem 0.5rem', fontSize: '1.05rem' }}
           >
             Projects
           </NavLink>
@@ -419,26 +483,35 @@ export default function Header() {
           {/* 5. Contact Us */}
           <NavLink 
             to="/contact" 
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            className={({ isActive }) => `mobile-drawer-link ${isActive ? 'active' : ''}`}
             onClick={() => setMobileMenuOpen(false)}
-            style={{ padding: '0.85rem 0.5rem', fontSize: '1.05rem' }}
           >
             Contact Us
           </NavLink>
-
-          {/* Mobile Quote Button */}
-          <div style={{ marginTop: '1.75rem', paddingTop: '1.5rem', borderTop: '1px solid #E2E8F0' }}>
-            <Link 
-              to="/contact#quote" 
-              className="btn btn-primary" 
-              style={{ width: '100%' }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Request a Quote
-              <ArrowRight size={16} />
-            </Link>
-          </div>
         </nav>
+
+        {/* Thumb-friendly Footer Actions & Tappable Contact Details */}
+        <div className="mobile-drawer-footer">
+          <div className="mobile-drawer-contacts">
+            <a href={`tel:${phone}`} className="mobile-drawer-contact-link" aria-label={`Call Flownergy on ${phone}`}>
+              <Phone size={16} />
+              <span>{phone}</span>
+            </a>
+            <a href={`mailto:${COMPANY_INFO.email}`} className="mobile-drawer-contact-link">
+              <Mail size={16} />
+              <span>{COMPANY_INFO.email}</span>
+            </a>
+          </div>
+          <Link 
+            to="/contact#quote" 
+            className="btn btn-primary" 
+            style={{ width: '100%' }}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Request a Quote
+            <ArrowRight size={16} />
+          </Link>
+        </div>
       </aside>
     </>
   );
