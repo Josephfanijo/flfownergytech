@@ -203,6 +203,7 @@ export default function QuotationForm({ preselectedService = "", title = "Reques
                 value={formData.fullName} 
                 onChange={handleChange}
                 placeholder="e.g. Engr. Babatunde Adeyemi" 
+                autoComplete="name"
                 required 
                 className="form-control"
               />
@@ -219,6 +220,8 @@ export default function QuotationForm({ preselectedService = "", title = "Reques
                 value={formData.phone} 
                 onChange={handleChange}
                 placeholder="e.g. +234 803 123 4567" 
+                autoComplete="tel"
+                inputMode="tel"
                 required 
                 className="form-control"
               />
@@ -238,6 +241,7 @@ export default function QuotationForm({ preselectedService = "", title = "Reques
                 value={formData.email} 
                 onChange={handleChange}
                 placeholder="client@example.com" 
+                autoComplete="email"
                 className="form-control"
               />
             </div>
@@ -321,7 +325,7 @@ export default function QuotationForm({ preselectedService = "", title = "Reques
             <label className="form-label">Preferred Contact Method</label>
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginTop: '0.4rem' }}>
               {["Phone Call", "WhatsApp", "Email"].map((method) => (
-                <label key={method} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.92rem', cursor: 'pointer' }}>
+                <label key={method} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', minHeight: '44px', fontSize: '0.95rem', cursor: 'pointer' }}>
                   <input 
                     type="radio" 
                     name="preferredContact" 

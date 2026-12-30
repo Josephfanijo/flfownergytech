@@ -684,6 +684,10 @@ button:focus-visible {
     width: 100%;
     max-width: 100%;
   }
+
+  .form-card {
+    padding: 1.35rem;
+  }
 }
 
 .hero-badge {
@@ -1179,10 +1183,11 @@ button:focus-visible {
 
 .form-control {
   width: 100%;
-  padding: 0.85rem 1.1rem;
+  min-height: var(--btn-height);
+  padding: 0.75rem 1rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  font-size: 0.98rem;
+  font-size: 1rem; /* 16px+ prevents iOS Safari auto-zoom on focus */
   color: var(--text-primary);
   background-color: var(--color-white);
   transition: all var(--transition-fast);
